@@ -32,7 +32,7 @@ import { decideApiAccess } from "@/lib/apiPolicy";
  *                      401/403 rather than redirects.
  *
  * Public routes (no session needed):
- *   /, /pricing, /admin/login, /client/login, /_next/*, /favicon.ico,
+ *   /, /docs/*, /pricing, /admin/login, /client/login, /_next/*, /favicon.ico,
  *   and the /api routes listed as public in lib/apiPolicy.ts.
  */
 export function middleware(req: NextRequest) {
@@ -64,9 +64,11 @@ export function middleware(req: NextRequest) {
 
   /* ── Public / static / login pages ── */
   if (
-    pathname.startsWith("/_next") ||
+    pathname === "/_next" ||
     pathname === "/favicon.ico" ||
     pathname === "/" ||
+    pathname === "/docs" ||
+    pathname.startsWith("/docs/") ||
     pathname === "/pricing" ||
     pathname === "/admin/login" ||
     pathname === "/client/login"
@@ -110,6 +112,6 @@ export const config = {
      * matched now: they are authorised centrally by lib/apiPolicy.ts.
      * Next.js middleware runs on the Edge runtime — keep it lightweight.
      */
-    "/((?!_next|favicon.ico|pricing|$).*)",
+    "/((?!_next|favicon.ico|pricing|docs|$).*)",
   ],
 };

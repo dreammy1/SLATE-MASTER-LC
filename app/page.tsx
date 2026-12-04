@@ -1,5 +1,5 @@
-﻿import { redirect } from "next/navigation";
+﻿import SlateVisitorShell from '@/components/SlateVisitorShell';
 
 export default function Home() {
-  redirect("/sites");
+  return <SlateVisitorShell />;
 }

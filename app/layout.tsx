@@ -2,8 +2,8 @@
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'SLATE DEVOPS OS - Master Control Dashboard',
-  description: 'Production Zero-Touch DevOps Master Dashboard & GitHub Scaffolding Engine',
+  title: 'SLATE. DevOps OS — Ship the whole system',
+  description: 'A zero-touch DevOps operating system for deploying, migrating, licensing, and operating modern PHP applications.',
 };
 
 export const viewport: Viewport = {
